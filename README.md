@@ -7,16 +7,16 @@
 **输入帧（5张退化图像）：**
 
 <p>
-  <img src="photos/inputs/input1.png" width="150" />
-  <img src="photos/inputs/input2.png" width="150" />
-  <img src="photos/inputs/input3.png" width="150" />
-  <img src="photos/inputs/input4.png" width="150" />
-  <img src="photos/inputs/input5.png" width="150" />
+  <img src="inputs/inputs/frame1.png" width="150" />
+  <img src="inputs/inputs/frame2.png" width="150" />
+  <img src="inputs/inputs/frame3.png" width="150" />
+  <img src="inputs/inputs/frame4.png" width="150" />
+  <img src="inputs/inputs/frame5.png" width="150" />
 </p>
 
 **输出（修复后）：**
 
-<img src="photos/output.png" width="400" />
+<img src="outputs/moon/output.png" width="400" />
 
 *5个退化输入帧融合成单个高质量输出。*
 
@@ -28,40 +28,29 @@
 
 
 ```
-Input Frames (B, N, 3, H, W)
+输入帧 (B, N, 3, H, W)
          |
          v
-┌─────────────────────┐
-│   Shared Encoder    │  Extract features from each frame
-│   (ResNet-style)    │  using shared weights
-└─────────────────────┘
+共享编码器：使用共享权重从每一帧中提取特征
          |
          v
-   (B, N, 256, H/4, W/4)
+(B, N, 256, H/4, W/4)
          |
          v
-┌─────────────────────┐
-│     Deformable      │  Align all frames to a reference
-│     Alignment       │  using learned spatial offsets
-└─────────────────────┘
+可变形对齐：通过学习到的空间偏移量将所有帧对齐到参考帧
+
          |
          v
-┌─────────────────────┐
-│  Temporal Attention │  Fuse aligned features using
-│      Fusion         │  multi-head attention
-└─────────────────────┘
+时序注意力融合：通过多头注意力机制融合已对齐的特征
          |
          v
-   (B, 256, H/4, W/4)
+(B, 256, H/4, W/4)
          |
          v
-┌─────────────────────┐
-│      Decoder        │  Reconstruct the output image
-│   (PixelShuffle)    │  with progressive upsampling
-└─────────────────────┘
+解码器：通过渐进式上采样重建输出图像
          |
          v
-   Output (B, 3, H, W)
+输出 (B, 3, H, W)
 ```
 
 ### Core Components
