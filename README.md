@@ -7,11 +7,11 @@
 **输入帧（5张退化图像）：**
 
 <p>
-  <img src="inputs/inputs/frame1.png" width="150" />
-  <img src="inputs/inputs/frame2.png" width="150" />
-  <img src="inputs/inputs/frame3.png" width="150" />
-  <img src="inputs/inputs/frame4.png" width="150" />
-  <img src="inputs/inputs/frame5.png" width="150" />
+  <img src="inputs/moon/frame1.png" width="150" />
+  <img src="inputs/moon/frame2.png" width="150" />
+  <img src="inputs/moon/frame3.png" width="150" />
+  <img src="inputs/moon/frame4.png" width="150" />
+  <img src="inputs/moon/frame5.png" width="150" />
 </p>
 
 **输出（修复后）：**
